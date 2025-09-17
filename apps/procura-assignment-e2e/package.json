@@ -1,0 +1,10 @@
+{
+  "name": "@procura-assignment/procura-assignment-e2e",
+  "version": "0.0.1",
+  "private": true,
+  "nx": {
+    "implicitDependencies": [
+      "@procura-assignment/procura-assignment"
+    ]
+  }
+}
