@@ -1,0 +1,26 @@
+{
+  "name": "@procura-assignment/products-e2e",
+  "version": "0.0.1",
+  "private": true,
+  "nx": {
+    "implicitDependencies": [
+      "@procura-assignment/products"
+    ],
+    "targets": {
+      "e2e": {
+        "executor": "@nx/jest:jest",
+        "outputs": [
+          "{projectRoot}/test-output/jest/coverage"
+        ],
+        "options": {
+          "jestConfig": "products-e2e/jest.config.ts",
+          "passWithNoTests": true
+        },
+        "dependsOn": [
+          "@procura-assignment/products:build",
+          "@procura-assignment/products:serve"
+        ]
+      }
+    }
+  }
+}

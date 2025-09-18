@@ -1,0 +1,100 @@
+{
+  "name": "@procura-assignment/products",
+  "version": "0.0.1",
+  "private": true,
+  "nx": {
+    "targets": {
+      "build": {
+        "executor": "@nx/webpack:webpack",
+        "outputs": ["{options.outputPath}"],
+        "options": {
+          "target": "node",
+          "compiler": "tsc",
+          "main": "apps/products/src/main.ts",
+          "tsConfig": "apps/products/tsconfig.app.json",
+          "assets": ["apps/products/src/assets"],
+          "outputPath": "dist/apps/products",
+          "webpackConfig": "apps/products/webpack.config.js"
+        },
+        "configurations": {
+          "development": {},
+          "production": {}
+        }
+      },
+      "prune-lockfile": {
+        "dependsOn": [
+          "build"
+        ],
+        "cache": true,
+        "executor": "@nx/js:prune-lockfile",
+        "outputs": [
+          "{workspaceRoot}/products/dist/package.json",
+          "{workspaceRoot}/products/dist/package-lock.json"
+        ],
+        "options": {
+          "buildTarget": "build"
+        }
+      },
+      "copy-workspace-modules": {
+        "dependsOn": [
+          "build"
+        ],
+        "cache": true,
+        "outputs": [
+          "{workspaceRoot}/products/dist/workspace_modules"
+        ],
+        "executor": "@nx/js:copy-workspace-modules",
+        "options": {
+          "buildTarget": "build"
+        }
+      },
+      "prune": {
+        "dependsOn": [
+          "prune-lockfile",
+          "copy-workspace-modules"
+        ],
+        "executor": "nx:noop"
+      },
+      "serve": {
+        "continuous": true,
+        "executor": "@nx/js:node",
+        "defaultConfiguration": "development",
+        "dependsOn": [
+          "build"
+        ],
+        "options": {
+          "buildTarget": "@procura-assignment/products:build",
+          "runBuildTargetDependencies": false,
+          "inspect": false
+        },
+        "configurations": {
+          "development": {
+            "buildTarget": "@procura-assignment/products:build:development"
+          },
+          "production": {
+            "buildTarget": "@procura-assignment/products:build:production"
+          }
+        }
+      },
+      "test": {
+        "options": {
+          "passWithNoTests": true
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "@nestjs/typeorm": "^11.0.0",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.14.2",
+    "pg": "^8.16.3",
+    "typeorm": "^0.3.26"
+  },
+  "devDependencies": {
+    "@nx/nest": "^21.5.2",
+    "@nx/webpack": "^21.5.2",
+    "nx": "^21.5.2",
+    "webpack": "^5.101.3",
+    "webpack-cli": "^6.0.1"
+  }
+}

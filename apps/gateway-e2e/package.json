@@ -1,0 +1,26 @@
+{
+  "name": "@procura-assignment/gateway-e2e",
+  "version": "0.0.1",
+  "private": true,
+  "nx": {
+    "implicitDependencies": [
+      "@procura-assignment/gateway"
+    ],
+    "targets": {
+      "e2e": {
+        "executor": "@nx/jest:jest",
+        "outputs": [
+          "{projectRoot}/test-output/jest/coverage"
+        ],
+        "options": {
+          "jestConfig": "gateway-e2e/jest.config.ts",
+          "passWithNoTests": true
+        },
+        "dependsOn": [
+          "@procura-assignment/gateway:build",
+          "@procura-assignment/gateway:serve"
+        ]
+      }
+    }
+  }
+}
